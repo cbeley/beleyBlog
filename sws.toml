@@ -1,0 +1,58 @@
+[general]
+port = 8080
+root = "/public"
+page404 = "/public/404.html"
+# Cloudflare compresses responses at the edge.
+compression = false
+# Canonical URLs have no trailing slash (matching Gatsby slugs).
+redirect-trailing-slash = false
+cache-control-headers = true
+security-headers = true
+log-level = "info"
+
+[advanced]
+
+# Redirect /index(.html), trailing slashes, and .html suffixes to canonical slashless URLs.
+[[advanced.redirects]]
+source = "/index"
+destination = "/"
+kind = 301
+
+[[advanced.redirects]]
+source = "/index.html"
+destination = "/"
+kind = 301
+
+[[advanced.redirects]]
+source = "/{**}/index"
+destination = "/$1"
+kind = 301
+
+[[advanced.redirects]]
+source = "/{**}/index.html"
+destination = "/$1"
+kind = 301
+
+[[advanced.redirects]]
+source = "/{**}/"
+destination = "/$1"
+kind = 301
+
+[[advanced.redirects]]
+source = "/{**}.html"
+destination = "/$1"
+kind = 301
+
+# Gatsby caching rules: always revalidate HTML and page-data JSON.
+# Hashed JS/CSS/images keep static-web-server's 1-year default Cache-Control headers.
+[[advanced.headers]]
+source = "/"
+headers = { Cache-Control = "public, max-age=0, must-revalidate" }
+
+[[advanced.headers]]
+source = "**/*.html"
+headers = { Cache-Control = "public, max-age=0, must-revalidate" }
+
+[[advanced.headers]]
+source = "/page-data/**"
+headers = { Cache-Control = "public, max-age=0, must-revalidate" }
