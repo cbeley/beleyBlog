@@ -22,7 +22,7 @@ export default () => {
                     </ul>
                 </nav>
             </div>
-            <small className={styles.copyright}>&copy; Chris Beley 2023</small>
+            <small className={styles.copyright}>&copy; Chris Beley 2027</small>
         </footer>
     );
 };
